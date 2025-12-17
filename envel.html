@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <title>Love Envelope</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container {
+      text-align: center;
+      position: relative;
+    }
+
+    .envelope {
+      width: 500px;
+      height: 320px;
+      position: relative;
+      background: #fff;
+      cursor: pointer;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: 250px solid transparent;
+      border-right: 250px solid transparent;
+      border-top: 160px solid #f1f1f1;
+      z-index: 3;
+      transition: transform 0.8s;
+      transform-origin: top;
+    }
+
+    .envelope.open::before {
+      transform: rotateX(180deg);
+    }
+
+    .letter {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 500px;
+      height: 320px;
+      background: #fffdf7;
+      border-radius: 10px;
+      padding: 20px;
+      box-sizing: border-box;
+      transition: transform 0.8s ease, z-index 0.5s ease;
+      z-index: 0;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      overflow-y: auto;
+      transform: scale(0);
+    }
+
+    .envelope.open .letter {
+      transform: scale(1);
+      z-index: 5;
+    }
+
+    .letter h3 {
+      margin-top: 0;
+      color: #e75480;
+      text-align: center;
+    }
+
+    .letter p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+      text-align: justify;
+      margin-bottom: 12px;
+    }
+
+    .hint {
+      margin-top: 20px;
+      color: #fff;
+      font-size: 16px;
+    }
+
+    iframe {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="envelope" id="envelope">
+      <div class="letter" id="letter">
+        <h3>Untuk Awak ❤️</h3>
+        <p>
+          Org minta maaf kat dia sbb dah buat terasa dengan ovt sgt smlm dan org rasa bersalah sebab bagi video tu dekat dia dan org tau dia mmg sensitif dengan bende ii gini, tapi dia jangan fikir bukan ii dah okayyy sebab org sayanggg dia sangat dann saya nakk dia jee jadi peneman hidup kita sampai ke tua dan sampai ke jannahh.
+        </p>
+        <p>
+          Bagi org dia adalah my first girl yang buatkan kita betul ii rasa apa itu cinta apa itu sayanggg apa itu hargai dan dia telah berjaya mencuri hati kita haaaaaa, so org anggap dia adalah first girl dalam semua bende sbb banyak bende org dapat rasa lepas kenal dia, apa itu cinta apa itu sayang.
+        </p>
+        <p>
+          Soo dia jgn risau org takkan tinggalkan dia 💖 😄 😊, sbb org mmg sayangg dia, org minta maaf sbb org buat mcm tu kt dia bg dia ovt sume tapii dia don't worry minah tu sume org mmg tk igt langsung dah org mmg dah buang jauh ii sbb org dah ada diaa yg baikkk yang comellll soo mmg org takkan pndg belakang dahh, org akan serius dengan dia, org sayanggg dia, maafkan saya tauuu ☺☺☺ jgn marah ii dahh, I LOVEEEE YOUUUUU SAYANGGG PRINCESS MOCHII 💕💕💕🤍🤍🤍.
+        </p>
+      </div>
+    </div>
+
+    <div class="hint">Tekan envelope untuk buka surat 💌</div>
+
+    <!-- YouTube embed untuk lagu Perfect Ed Sheeran -->
+    <iframe id="music"
+      src="https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g"
+      allow="autoplay"
+    ></iframe>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    const music = document.getElementById('music');
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.toggle('open');
+      // Lagu YouTube akan autoplay kerana parameter autoplay=1
+    });
+  </script>
+</body>
+</html>
